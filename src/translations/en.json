@@ -35,8 +35,6 @@
   "grantManagement.field.utilization_assessed_on": "Assessed on",
   "grantManagement.field.utilization_assessed_by": "Assessed by",
   "grantManagement.field.utilization_notes": "Assessment notes",
-  "grantManagement.document.choose": "Upload business plan",
-  "grantManagement.document.replace": "Replace business plan",
   "grantManagement.document.attached": "Business plan document attached",
   "grantManagement.document.view": "View uploaded plan",
   "grantManagement.document.viewerTitle": "Business plan",

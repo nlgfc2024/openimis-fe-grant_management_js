@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Button, CircularProgress, Grid, Typography } from '@material-ui/core';
+import {
+  CircularProgress, Grid, Input, Typography,
+} from '@material-ui/core';
 import {
   Autocomplete, NumberInput, PublishedComponent, TextAreaInput, TextInput, useModulesManager, useTranslations,
 } from '@openimis/fe-core';
@@ -75,11 +77,11 @@ function BusinessPlanDocumentField({ beneficiaryId, isGroup, value, readOnly, ca
       if (currentTarget.current.beneficiaryId === target.beneficiaryId
           && currentTarget.current.isGroup === target.isGroup) {
         setUploadError(uploadFailure.message || t('document.uploadFailed'));
+        if (input.current) input.current.value = '';
       }
     } finally {
       if (currentTarget.current.beneficiaryId === target.beneficiaryId
           && currentTarget.current.isGroup === target.isGroup) setUploading(false);
-      if (input.current) input.current.value = '';
     }
   };
 
@@ -90,28 +92,18 @@ function BusinessPlanDocumentField({ beneficiaryId, isGroup, value, readOnly, ca
       </Typography>
       <Grid container alignItems="center" spacing={1}>
         <Grid item>
-          <input
-            ref={input}
+          <Input
+            inputRef={input}
             type="file"
-            accept=".pdf,application/pdf"
-            hidden
+            inputProps={{ accept: '.pdf, application/pdf' }}
+            disabled={readOnly || uploading}
             onChange={(event) => chooseFile(event.target.files?.[0])}
           />
-          <Button
-            size="small"
-            variant="outlined"
-            disabled={readOnly || uploading}
-            onClick={() => input.current?.click()}
-          >
-            {t(value ? 'document.replace' : 'document.choose')}
-          </Button>
         </Grid>
         {uploading && <Grid item><CircularProgress size={18} /></Grid>}
-        {value && canView && (
+        {value && canView && uploaded?.id !== value && (
           <Grid item>
-            <Typography variant="body2">
-              {uploaded?.id === value ? uploaded.filename : t('document.attached')}
-            </Typography>
+            <Typography variant="body2">{t('document.attached')}</Typography>
           </Grid>
         )}
         {value && (
