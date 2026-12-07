@@ -8,7 +8,8 @@ import {
   allowedGrantTypes, APPRAISAL_INPUT_KEYS, APPROVED, computeProposal, IN_KIND_TYPES, pickKeys,
   BUSINESS_PLAN_DOCUMENT_KEY, recordsGrantPerBeneficiary, REJECTED, trancheAmountKey,
 } from '../util/beneficiaryGrant';
-import { businessPlanDocumentUrl, uploadBusinessPlanDocument } from '../grantActions';
+import { uploadBusinessPlanDocument } from '../grantActions';
+import BusinessPlanDocumentButton from './BusinessPlanDocumentButton';
 import {
   canSeeGrantTabs, errorText, GrantTabForm, GrantTabLabel, useBeneficiaryJsonExt, useGrantTabStyles,
 } from './beneficiaryGrant/BeneficiaryJsonExtForm';
@@ -115,15 +116,11 @@ function BusinessPlanDocumentField({ beneficiaryId, isGroup, value, readOnly, ca
         )}
         {value && (
           <Grid item>
-            <Button
-              size="small"
-              component="a"
-              href={businessPlanDocumentUrl(value)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('document.view')}
-            </Button>
+            <BusinessPlanDocumentButton
+              documentId={value}
+              filename={uploaded?.id === value ? uploaded.filename : null}
+              labelKey="document.view"
+            />
           </Grid>
         )}
         <Grid item xs={12}>

@@ -2,8 +2,9 @@ import {
   apiHeaders, baseApiUrl, graphqlMutation, graphqlWithVariables,
 } from '@openimis/fe-core';
 
-export const businessPlanDocumentUrl = (documentId) => (
-  `${baseApiUrl}/grant_management/business-plan-documents/${encodeURIComponent(documentId)}/`
+// Path under the API, as the core DocumentViewer expects
+export const businessPlanDocumentPath = (documentId) => (
+  `grant_management/business-plan-documents/${encodeURIComponent(documentId)}/`
 );
 
 export const uploadBusinessPlanDocument = async ({ beneficiaryId, isGroup, file }) => {

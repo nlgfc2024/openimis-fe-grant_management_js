@@ -39,6 +39,8 @@
   "grantManagement.document.replace": "Replace business plan",
   "grantManagement.document.attached": "Business plan document attached",
   "grantManagement.document.view": "View uploaded plan",
+  "grantManagement.document.viewerTitle": "Business plan",
+  "grantManagement.document.defaultFilename": "business-plan.pdf",
   "grantManagement.document.uploading": "Uploading document…",
   "grantManagement.document.acceptedTypes": "PDF only, up to 25 MB.",
   "grantManagement.document.invalidType": "Upload the business plan as a PDF.",

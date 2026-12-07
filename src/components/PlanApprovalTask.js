@@ -9,9 +9,8 @@ import {
   TextAreaInput, useHistory, useModulesManager, useTranslations,
 } from '@openimis/fe-core';
 import { MODULE_NAME } from '../constants';
-import {
-  businessPlanDocumentUrl, mutationErrorMessages, resolvePlanApproval,
-} from '../grantActions';
+import { mutationErrorMessages, resolvePlanApproval } from '../grantActions';
+import BusinessPlanDocumentButton from './BusinessPlanDocumentButton';
 import { BUSINESS_PLAN_DOCUMENT_KEY, parseJsonObject } from '../util/beneficiaryGrant';
 
 const MUTATION_SUCCESS = 2;
@@ -53,15 +52,7 @@ function PlanApprovalTaskPreview({ task }) {
   const displayValue = (key, value, emphasized = false) => {
     if (key === BUSINESS_PLAN_DOCUMENT_KEY) {
       return value ? (
-        <Button
-          size="small"
-          component="a"
-          href={businessPlanDocumentUrl(value)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t('task.viewDocument')}
-        </Button>
+        <BusinessPlanDocumentButton documentId={value} labelKey="task.viewDocument" />
       ) : '-';
     }
     const shown = display(key, value);
