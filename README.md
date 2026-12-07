@@ -1,5 +1,44 @@
-# openIMIS Frontend Grant Management Module
+# openIMIS Frontend grant_management module
 
-Beneficiary grant-plan submission, document display, utilization assessment and
-approval-task contributions. Project and training pages remain in the project
-social-protection module.
+Beneficiary grant management for the training programmes (UPG, RMEP, UMEP), on top of
+the backend `grant_management` module. Training projects and attendance stay in the
+project module (`@openimis/fe-project_social_protection`).
+
+## Contributions
+
+| Contribution key | What it adds |
+|---|---|
+| `benefitPackage.TabPanel.label` / `.panel` | **Business appraisal** and **Utilisation assessment** tabs on the beneficiary page (individual for UMEP, household for UPG and RMEP). |
+| `tasksManagement.tasks` | The plan approval task (source `calcrule_attendance_grant.plan_approval`): a review of the proposed grant against the current one, with the business plan document, and approve or reject with a reason. |
+
+The tabs show only on a training deployment, read from the backend
+`project_social_protection` configuration `project_type` (`TRAINING`), and only to
+users with one of the grant rights:
+
+| Right | Lets the user |
+|---|---|
+| `210001` | Enter grant details, upload the business plan document and submit them for approval. |
+| `210002` | Record the utilisation assessment. |
+| `210003` | Approve or reject a submitted plan. |
+
+## Business appraisal tab
+
+Enters the grant types the programme allows (`allowed_grant_types` on the benefit
+plan), the grant amount, the tranche-one equipment and service amounts, and the
+business plan document (PDF, DOC or DOCX up to 25 MB, uploaded to
+`/api/grant_management/business-plan-documents/`). Submitting creates a plan
+approval task with `submitBeneficiaryPlan`; nothing changes on the beneficiary until
+the task is decided. A waiting approval is shown with its submitter and date. A
+programme with a single grant type (UPG) records no grant details per beneficiary.
+
+## Utilisation assessment tab
+
+Records `utilization_percentage` (UPG, RMEP) or `utilization_confirmed` (UMEP) and a
+note with `recordUtilisationAssessment`. The backend dates and signs the assessment
+and refuses it until tranche one is paid in full.
+
+## Wording
+
+Labels use the `grantManagement` module keys. Programme-specific wording (for
+example "Business investment plan" for UMEP) belongs in the CoreMIS language pack
+under the same keys.
