@@ -4,7 +4,7 @@ import {
   Button, Divider, Grid, Tab, Typography,
 } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
-import { formatMessage, useModulesManager } from '@openimis/fe-core';
+import { coreAlert, formatMessage, useModulesManager } from '@openimis/fe-core';
 import {
   MODULE_NAME,
   RIGHT_PLAN_APPROVAL,
@@ -151,7 +151,8 @@ export const useBeneficiaryJsonExt = ({
     }),
     async (id) => {
       await loadPending(id);
-      if (stillShown(id)) setNotice({ error: false, text: t('submitted') });
+      if (!stillShown(id)) return;
+      dispatch(coreAlert({ title: t('submittedTitle'), message: t('submittedMessage'), severity: 'success' }));
     },
     t,
   );
