@@ -6,7 +6,7 @@
   "grantManagement.reset": "Discard changes",
   "grantManagement.saved": "Saved.",
   "grantManagement.pendingApproval": "Waiting for approval: submitted by {submittedBy} on {submittedOn}. The details apply once the approval is decided.",
-  "grantManagement.submitForApproval": "Submit for approval",
+  "grantManagement.submit": "Submit",
   "grantManagement.submitted": "Submitted for approval.",
   "grantManagement.savedForApproval": "Saved for approval. The change applies once the update task is approved.",
   "grantManagement.saveError": "Unable to save the details. Try again.",
