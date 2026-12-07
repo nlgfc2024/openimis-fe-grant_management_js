@@ -21,7 +21,8 @@ export function BusinessAppraisalTabLabel(props) {
 
 const fieldLabel = (key) => `field.${key}`;
 const MAX_BUSINESS_PLAN_BYTES = 25 * 1024 * 1024;
-const BUSINESS_PLAN_EXTENSIONS = ['pdf', 'doc', 'docx'];
+// PDF only, so every business plan can be previewed in the browser.
+const BUSINESS_PLAN_EXTENSIONS = ['pdf'];
 
 function BusinessPlanDocumentField({ beneficiaryId, isGroup, value, readOnly, canView, error, onChange, t }) {
   const input = useRef(null);
@@ -91,7 +92,7 @@ function BusinessPlanDocumentField({ beneficiaryId, isGroup, value, readOnly, ca
           <input
             ref={input}
             type="file"
-            accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            accept=".pdf,application/pdf"
             hidden
             onChange={(event) => chooseFile(event.target.files?.[0])}
           />
