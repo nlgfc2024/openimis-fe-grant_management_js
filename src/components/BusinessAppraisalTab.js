@@ -179,7 +179,7 @@ export function BusinessAppraisalTabPanel({
       valid={!Object.keys(errors).length}
       saving={form.saving}
       notice={form.notice}
-      actionLabel="submitForApproval"
+      actionLabel="submit"
       onSave={() => form.submit(proposal, t)}
       onReset={form.reset}
       formatMessage={t}
