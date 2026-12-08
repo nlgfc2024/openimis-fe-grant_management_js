@@ -11,9 +11,10 @@ project module (`@openimis/fe-project_social_protection`).
 | `benefitPackage.TabPanel.label` / `.panel` | **Business appraisal** and **Utilisation assessment** tabs on the beneficiary page (individual for UMEP, household for UPG and RMEP). |
 | `tasksManagement.tasks` | The plan approval task (source `calcrule_attendance_grant.plan_approval`): a review of the proposed grant against the current one, with the business plan document, and approve or reject with a reason. |
 
-The tabs show only on a training deployment, read from the backend
-`project_social_protection` configuration `project_type` (`TRAINING`), and only to
-users with one of the grant rights:
+The tabs show only on a training deployment, as the project module reports it through
+the ref `projectSocialProtection.isTrainingDeployment` (the backend
+`project_social_protection` configuration `project_type` `TRAINING`; without that
+module the tabs stay hidden), and only to users with one of the grant rights:
 
 | Right | Lets the user |
 |---|---|
