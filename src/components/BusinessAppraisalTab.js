@@ -102,7 +102,12 @@ function BusinessPlanDocumentField({ beneficiaryId, isGroup, value, readOnly, ca
             onChange={(event) => chooseFile(event.target.files?.[0])}
           />
         </Grid>
-        {uploading && <Grid item><CircularProgress size={18} /></Grid>}
+        {uploading && (
+          <>
+            <Grid item><CircularProgress size={18} /></Grid>
+            <Grid item><Typography variant="body2">{t('document.uploading')}</Typography></Grid>
+          </>
+        )}
         {value && canView && uploaded?.id !== value && (
           <Grid item>
             <Typography variant="body2">{t('document.attached')}</Typography>
