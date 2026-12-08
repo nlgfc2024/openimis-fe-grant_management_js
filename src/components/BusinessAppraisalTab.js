@@ -108,7 +108,7 @@ function BusinessPlanDocumentField({ beneficiaryId, isGroup, value, readOnly, ca
             <Typography variant="body2">{t('document.attached')}</Typography>
           </Grid>
         )}
-        {value && (
+        {value && canView && (
           <Grid item>
             <BusinessPlanDocumentButton
               documentId={value}
