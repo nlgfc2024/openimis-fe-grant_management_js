@@ -5,7 +5,9 @@ import {
 import {
   Autocomplete, NumberInput, PublishedComponent, TextAreaInput, TextInput, useModulesManager, useTranslations,
 } from '@openimis/fe-core';
-import { BUSINESS_APPRAISAL_TAB_VALUE, MODULE_NAME, RIGHT_PLANS_AND_GRANTS } from '../constants';
+import {
+  BUSINESS_APPRAISAL_TAB_VALUE, MODULE_NAME, RIGHT_PLAN_APPROVAL, RIGHT_PLANS_AND_GRANTS,
+} from '../constants';
 import {
   allowedGrantTypes, APPRAISAL_INPUT_KEYS, APPROVED, computeProposal, IN_KIND_TYPES, pickKeys,
   BUSINESS_PLAN_DOCUMENT_KEY, recordsGrantPerBeneficiary, REJECTED, trancheAmountKey,
