@@ -9,8 +9,8 @@ import {
   BUSINESS_APPRAISAL_TAB_VALUE, MODULE_NAME, RIGHT_PLAN_APPROVAL, RIGHT_PLANS_AND_GRANTS,
 } from '../constants';
 import {
-  allowedGrantTypes, APPRAISAL_INPUT_KEYS, APPROVED, computeProposal, IN_KIND_TYPES, pickKeys,
-  BUSINESS_PLAN_DOCUMENT_KEY, recordsGrantPerBeneficiary, REJECTED, trancheAmountKey,
+  allowedGrantTypes, APPRAISAL_INPUT_KEYS, APPROVED, computeProposal, IN_KIND_TYPES, inKindTypeFilledFromGrant,
+  pickKeys, BUSINESS_PLAN_DOCUMENT_KEY, recordsGrantPerBeneficiary, REJECTED, trancheAmountKey,
 } from '../util/beneficiaryGrant';
 import { uploadBusinessPlanDocument } from '../grantActions';
 import BusinessPlanDocumentButton from './BusinessPlanDocumentButton';
@@ -167,6 +167,8 @@ export function BusinessAppraisalTabPanel({
   const allowed = allowedGrantTypes(benefitPlan);
   const typeOptions = allowed.map((type) => ({ id: type, label: t(`grantType.${type}`) }));
   const selected = Array.isArray(draft.grant_types) ? allowed.filter((type) => draft.grant_types.includes(type)) : [];
+  // Equipment only or Service only: the amount is the grant amount.
+  const filledType = inKindTypeFilledFromGrant(selected);
   const dirty = !pending && Object.keys(proposal).length > 0;
   // Errors show once the user changes something, not on a record still to be appraised.
   const error = (key) => (!readOnly && dirty ? errorText(errors, key, t, formatMessageWithValues) : null);
@@ -220,17 +222,19 @@ export function BusinessAppraisalTabPanel({
           </Grid>
           {IN_KIND_TYPES.filter((type) => selected.includes(type)).map((type) => {
             const key = trancheAmountKey(1, type);
+            const filled = type === filledType;
             return (
               <Grid item xs={4} className={classes.item} key={key}>
                 <NumberInput
                   module={MODULE_NAME}
                   label={fieldLabel(`${type.toLowerCase()}_amount`)}
-                  required
+                  required={!filled}
                   min={0}
                   displayZero
-                  readOnly={readOnly}
-                  value={draft[key] ?? ''}
-                  error={error(key) || error('inKind')}
+                  readOnly={readOnly || filled}
+                  value={(filled ? draft.approved_grant_amount : draft[key]) ?? ''}
+                  error={filled ? null : error(key) || error('inKind')}
+                  helperText={filled ? t('field.amountFromGrant') : undefined}
                   onChange={(amount) => change(key, amount)}
                 />
               </Grid>

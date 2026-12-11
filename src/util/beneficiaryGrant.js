@@ -36,6 +36,15 @@ export const recordsGrantPerBeneficiary = (benefitPlan) => allowedGrantTypes(ben
 
 export const trancheAmountKey = (tranche, type) => `tranche_${tranche}_${type.toLowerCase()}_amount`;
 
+// Without cash, the in-kind amounts add up to the grant amount, so a grant of a
+// single in-kind type (Equipment only, or Service only) delivers the whole grant
+// as that type: its amount is the grant amount, filled in rather than typed.
+export const inKindTypeFilledFromGrant = (types) => {
+  if (!Array.isArray(types) || types.includes(CASH)) return null;
+  const inKind = types.filter((type) => IN_KIND_TYPES.includes(type));
+  return inKind.length === 1 ? inKind[0] : null;
+};
+
 // UMEP, the INDIVIDUAL programme, records utilisation as YES/NO; UPG and RMEP as a
 // percentage.
 export const usesYesNoUtilization = (benefitPlan) => benefitPlan?.type === 'INDIVIDUAL';
@@ -110,10 +119,18 @@ export const computeProposal = ({ saved, draft, benefitPlan }) => {
     else if (!(amount > 0)) errors.approved_grant_amount = { id: 'positive' };
 
     let inKindTotal = 0;
+    const filledType = inKindTypeFilledFromGrant(types);
     IN_KIND_TYPES.forEach((type) => {
       const key = trancheAmountKey(1, type);
       if (!types.includes(type)) {
         [1, 2].forEach((tranche) => setKey(next, trancheAmountKey(tranche, type), undefined));
+        return;
+      }
+      if (type === filledType) {
+        // A missing or invalid grant amount is reported on the grant amount.
+        const grantValid = Number.isFinite(amount) && amount > 0;
+        if (grantValid) inKindTotal += amount;
+        setKey(next, key, grantValid ? fromCents(amount) : undefined);
         return;
       }
       const cents = toCents(draft[key]);
