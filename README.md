@@ -33,6 +33,10 @@ approval task with `submitBeneficiaryPlan`; nothing changes on the beneficiary u
 the task is decided. A waiting approval is shown with its submitter and date. A
 programme with a single grant type (UPG) records no grant details per beneficiary.
 
+Without cash, the equipment and service amounts must add up to the grant amount. So
+for a grant of one in-kind type only (Equipment only, or Service only) the tab fills
+that amount in from the grant amount and shows it read-only.
+
 ## Utilisation assessment tab
 
 Records `utilization_percentage` (UPG, RMEP) or `utilization_confirmed` (UMEP) and a
