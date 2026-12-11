@@ -25,9 +25,9 @@ module the tabs stay hidden), and only to users with one of the grant rights:
 ## Business appraisal tab
 
 Enters the grant types the programme allows (`allowed_grant_types` on the benefit
-plan), the grant amount, the tranche-one equipment and service amounts, and the
-business plan document (PDF only, so it can be previewed, up to 25 MB, uploaded to
-`/api/grant_management/business-plan-documents/`). The tab and the approval task
+plan), the grant amount, the tranche-one equipment and service amounts, and,
+optionally, the business plan document (PDF only, so it can be previewed, up to 25 MB,
+uploaded to `/api/grant_management/business-plan-documents/`). The tab and the approval task
 open the plan in the fe-core `DocumentViewer` dialog. Submitting creates a plan
 approval task with `submitBeneficiaryPlan`; nothing changes on the beneficiary until
 the task is decided. A waiting approval is shown with its submitter and date. A
