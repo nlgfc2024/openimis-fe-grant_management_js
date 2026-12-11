@@ -138,7 +138,6 @@ export const computeProposal = ({ saved, draft, benefitPlan }) => {
   }
   const documentId = text(draft[BUSINESS_PLAN_DOCUMENT_KEY]);
   setKey(next, BUSINESS_PLAN_DOCUMENT_KEY, documentId);
-  if (!documentId) errors[BUSINESS_PLAN_DOCUMENT_KEY] = { id: 'documentRequired' };
 
   const proposal = {};
   new Set([...Object.keys(next), ...Object.keys(savedJsonExt)]).forEach((key) => {

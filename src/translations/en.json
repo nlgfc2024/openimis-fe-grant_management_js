@@ -58,7 +58,6 @@
   "grantManagement.task.resolveLabel": "Decide grant approval",
   "grantManagement.task.viewDocument": "View business plan",
   "grantManagement.error.required": "Required",
-  "grantManagement.error.documentRequired": "Upload the business plan document before submitting for approval.",
   "grantManagement.error.positive": "Must be more than 0",
   "grantManagement.error.nonNegative": "Must be 0 or more",
   "grantManagement.error.percentage": "Must be from 0 to 100",

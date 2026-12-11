@@ -90,7 +90,7 @@ function BusinessPlanDocumentField({ beneficiaryId, isGroup, value, readOnly, ca
   return (
     <Grid item xs={12}>
       <Typography variant="caption" color="textSecondary">
-        {t(fieldLabel(BUSINESS_PLAN_DOCUMENT_KEY))} *
+        {t(fieldLabel(BUSINESS_PLAN_DOCUMENT_KEY))}
       </Typography>
       <Grid container alignItems="center" spacing={1}>
         <Grid item>
