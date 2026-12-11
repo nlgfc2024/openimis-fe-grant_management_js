@@ -95,11 +95,6 @@ export const useBeneficiaryJsonExt = ({
     setDraft((previous) => ({ ...previous, [key]: value }));
   };
 
-  const reset = () => {
-    setNotice(null);
-    restart(saved);
-  };
-
   const fetchCurrent = async (id) => {
     const response = await dispatch(fetchBeneficiaryJsonExt({ isGroup, id }));
     const node = response?.payload?.data?.[isGroup ? 'groupBeneficiary' : 'beneficiary']?.edges?.[0]?.node;
@@ -158,7 +153,7 @@ export const useBeneficiaryJsonExt = ({
   );
 
   return {
-    target, saved, draft, change, reset, record, submit, saving, notice, pending,
+    target, saved, draft, change, record, submit, saving, notice, pending,
     today: localIsoDate(), userName: userDisplayName(user),
   };
 };
@@ -171,7 +166,7 @@ export const useGrantTabStyles = makeStyles((theme) => ({
 // for users who may edit. It renders its own tab panel, without the padding
 // policyHolder.TabPanel adds.
 export function GrantTabForm({
-  value, tabValue, readOnly, dirty, valid, saving, notice, onSave, onReset, formatMessage: t, children,
+  value, tabValue, readOnly, dirty, valid, saving, notice, onSave, formatMessage: t, children,
   actionLabel = 'save', banner = null,
 }) {
   const classes = useGrantTabStyles();
@@ -199,7 +194,6 @@ export function GrantTabForm({
             )}
             {!readOnly && (
               <Grid item className={classes.item}>
-                <Button disabled={!dirty || saving} onClick={onReset}>{t('reset')}</Button>
                 <Button variant="contained" color="primary" disabled={!dirty || !valid || saving} onClick={onSave}>
                   {t(actionLabel)}
                 </Button>

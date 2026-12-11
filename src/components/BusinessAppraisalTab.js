@@ -188,7 +188,6 @@ export function BusinessAppraisalTabPanel({
       notice={form.notice}
       actionLabel="submit"
       onSave={() => form.submit(proposal, t)}
-      onReset={form.reset}
       formatMessage={t}
     >
       {recordsGrantPerBeneficiary(benefitPlan) && (

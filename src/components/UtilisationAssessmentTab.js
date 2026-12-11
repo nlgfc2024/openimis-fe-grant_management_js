@@ -62,7 +62,6 @@ export function UtilisationAssessmentTabPanel({
         [resultKey]: jsonExt[resultKey] ?? null,
         utilization_notes: jsonExt.utilization_notes ?? null,
       }, t)}
-      onReset={form.reset}
       formatMessage={t}
     >
       <Grid item xs={3} className={classes.item}>
